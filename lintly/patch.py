@@ -5,7 +5,7 @@ from cached_property import cached_property
 
 
 FILE_NAME_LINE = re.compile(r'^\+\+\+ b/(?P<file_name>.+)')
-RANGE_INFORMATION_LINE = re.compile(r'^@@ .+\+(?P<line_number>\d+),')
+RANGE_INFORMATION_LINE = re.compile(r'^@@ -\d+(?:,\d+)? \+(?P<line_number>\d+)(?:,\d+)? @@')
 MODIFIED_LINE = re.compile(r'^\+(?!\+|\+)')
 NOT_REMOVED_OR_NEWLINE_WARNING = re.compile(r'^[^-\\]')
 
