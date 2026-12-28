@@ -170,7 +170,7 @@ class GitHubBackend(BaseGitBackend):
 
         diff = client.get(diff_url, headers={'Accept': GITHUB_DIFF_HEADER})
 
-        return diff.decode('utf-8')
+        return diff.decode('utf-8', errors='replace')
 
     def _get_event(self, review_action):
         if review_action == ACTION_REVIEW_COMMENT:
